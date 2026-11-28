@@ -1,132 +1,64 @@
-import { Briefcase, GraduationCap, MapPin } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { experiences } from "@/data/experience";
+import { Container, Eyebrow } from "@/components/ui-kit";
+import { roles, education, educationInstitution } from "@/data/experience";
 
-const Experience = () => {
-  const workExperiences = experiences.filter((exp) => exp.type === "work");
-  const education = experiences.filter((exp) => exp.type === "education");
+const Experience = () => (
+  <Layout>
+    <Container className="flex flex-col gap-4 pb-8 pt-12 sm:pb-12 sm:pt-[88px]">
+      <Eyebrow tone="amber" className="reveal">
+        Experience
+      </Eyebrow>
+      <h1 className="reveal reveal-1 text-[36px] leading-[1.08] sm:text-[48px] lg:text-[56px] lg:leading-[1.05]">
+        From trainee to leading the desktop exam app at CodeQuotient.
+      </h1>
+    </Container>
 
-  return (
-    <Layout>
-      {/* Hero header */}
-      <section className="py-16 md:py-24 px-4">
-        <div className="container mx-auto max-w-6xl text-center">
-          <p className="text-primary font-medium uppercase tracking-wider text-sm mb-4">Career</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Experience
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            My professional journey and educational background.
-          </p>
+    <Container className="flex flex-col gap-5 pb-14 sm:pb-[72px]">
+      {roles.map((role) => (
+        <article
+          key={role.id}
+          aria-labelledby={`${role.id}-title`}
+          className="reveal flex flex-wrap gap-6 rounded-[18px] border border-border bg-card p-6 sm:gap-10 sm:rounded-[22px] sm:p-11"
+        >
+          <div className="flex flex-[1_1_280px] flex-col gap-2.5">
+            <p className="text-[14px] font-medium text-amber-text">{role.period}</p>
+            <h2 id={`${role.id}-title`} className="text-[24px] leading-[1.15] sm:text-[28px]">
+              {role.title}
+            </h2>
+            <p className="text-[15px] text-muted-foreground">
+              {role.company} · {role.location}
+            </p>
+          </div>
+          <ul className="flex min-w-0 flex-[999_1_520px] flex-col">
+            {role.points.map((point) => (
+              <li key={point} className="border-t border-divider py-3.5 text-[16px] leading-[1.6] text-text-3">
+                {point}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </Container>
+
+    <section aria-labelledby="education-heading" className="bg-panel">
+      <Container className="flex flex-wrap gap-8 py-14 sm:gap-10 sm:py-[72px]">
+        <div className="flex flex-[1_1_280px] flex-col gap-3">
+          <Eyebrow tone="amber">Education</Eyebrow>
+          <h2 id="education-heading" className="text-[28px] leading-[1.15] sm:text-[32px]">
+            {educationInstitution}
+          </h2>
         </div>
-      </section>
-
-      {/* Work Experience */}
-      <section className="py-16 px-4 bg-secondary/30">
-        <div className="container mx-auto max-w-4xl">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-2 rounded-lg bg-primary/10">
-              <Briefcase className="h-5 w-5 text-primary" />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">Work Experience</h2>
-          </div>
-
-          <div className="relative">
-            <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-border" />
-
-            <div className="space-y-10">
-              {workExperiences.map((exp, index) => (
-                <div 
-                  key={exp.id} 
-                  className="relative pl-12 animate-fade-in-up opacity-0"
-                  style={{ animationDelay: `${index * 0.15}s` }}
-                >
-                  <div className="absolute left-2 top-6 w-4 h-4 rounded-full bg-primary border-4 border-background" />
-                  
-                  <Card className="hover:border-primary/50 transition-colors">
-                    <CardHeader>
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <Badge variant="secondary">{exp.period}</Badge>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          <MapPin className="h-3 w-3" />
-                          {exp.location}
-                        </span>
-                      </div>
-                      <CardTitle className="text-xl">{exp.title}</CardTitle>
-                      <CardDescription className="text-base font-medium text-primary">
-                        {exp.company}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground mb-4">{exp.description}</p>
-                      {exp.achievements.length > 0 && (
-                        <ul className="space-y-2 list-disc list-inside marker:text-primary">
-                          {exp.achievements.map((achievement) => (
-                            <li key={achievement} className="text-sm text-muted-foreground">
-                              {achievement}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="py-16 px-4">
-        <div className="container mx-auto max-w-4xl">
-          <div className="flex items-center gap-3 mb-12">
-            <div className="p-2 rounded-lg bg-primary/10">
-              <GraduationCap className="h-5 w-5 text-primary" />
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">Education</h2>
-          </div>
-
-          <div className="relative">
-            <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-border" />
-
-            <div className="space-y-10">
-              {education.map((exp, index) => (
-                <div 
-                  key={exp.id} 
-                  className="relative pl-12 animate-fade-in-up opacity-0"
-                  style={{ animationDelay: `${(index + workExperiences.length) * 0.15}s` }}
-                >
-                  <div className="absolute left-2 top-6 w-4 h-4 rounded-full bg-muted-foreground/50 border-4 border-background" />
-                  
-                  <Card className="hover:border-primary/50 transition-colors">
-                    <CardHeader>
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <Badge variant="outline">{exp.period}</Badge>
-                        <span className="text-sm text-muted-foreground flex items-center gap-1">
-                          <MapPin className="h-3 w-3" />
-                          {exp.location}
-                        </span>
-                      </div>
-                      <CardTitle className="text-xl">{exp.title}</CardTitle>
-                      <CardDescription className="text-base font-medium">
-                        {exp.company}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground">{exp.description}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </Layout>
-  );
-};
+        <ul className="grid min-w-0 flex-[999_1_520px] grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+          {education.map((degree) => (
+            <li key={degree.id} className="flex flex-col gap-1.5 rounded-2xl bg-raised p-6">
+              <h3 className="text-[20px]">{degree.title}</h3>
+              <p className="text-[15px] text-muted-foreground">{degree.period}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  </Layout>
+);
 
 export default Experience;

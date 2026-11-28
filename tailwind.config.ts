@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./index.html", "./src/**/*.{ts,tsx}", "!./src/components/ui/**"],
   prefix: "",
   theme: {
     container: {
@@ -15,13 +15,34 @@ export default {
     extend: {
       colors: {
         border: "hsl(var(--border))",
+        divider: "hsl(var(--divider))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        "text-2": "hsl(var(--text-2))",
+        "text-3": "hsl(var(--text-3))",
+        panel: "hsl(var(--panel))",
+        raised: "hsl(var(--raised))",
+        tag: "hsl(var(--tag))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+        },
+        button: {
+          DEFAULT: "hsl(var(--button))",
+          foreground: "hsl(var(--button-foreground))",
+        },
+        amber: {
+          DEFAULT: "hsl(var(--amber))",
+          foreground: "hsl(var(--amber-foreground))",
+          text: "hsl(var(--amber-text))",
+        },
+        invert: {
+          DEFAULT: "hsl(var(--invert))",
+          foreground: "hsl(var(--invert-foreground))",
+          muted: "hsl(var(--invert-muted))",
+          border: "hsl(var(--invert-border))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -47,15 +68,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        navy: {
-          DEFAULT: "hsl(var(--navy))",
-          light: "hsl(var(--navy-light))",
-        },
-        royal: {
-          DEFAULT: "hsl(var(--royal-blue))",
-          light: "hsl(var(--royal-blue-light))",
-          dark: "hsl(var(--royal-blue-dark))",
-        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -64,7 +76,7 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Inter", "system-ui", "sans-serif"],
+        display: ["Instrument Sans", "Inter", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

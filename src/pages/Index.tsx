@@ -1,165 +1,216 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
+import { ArrowRightIcon, btn, Container, Eyebrow, RolePill, TagList } from "@/components/ui-kit";
+import { projects } from "@/data/projects";
+import { roles } from "@/data/experience";
+import { skillGroups } from "@/data/skills";
+import { links } from "@/data/site";
 import { trackResumeDownload, trackSocialClick } from "@/lib/posthog";
+import { cn } from "@/lib/utils";
 
-const handleResumeDownload = () => {
-  trackResumeDownload("hero_section");
-  window.open("/resume.pdf", "_blank");
-};
+const rightNow = [
+  { label: "Role", value: "Software Development Engineer, CodeQuotient" },
+  { label: "Built solo", value: "3 products: email suite, legislative AI archive, city monitoring" },
+  { label: "Based in", value: "Panchkula, Haryana, India" },
+];
 
-
-const subtitleFull = "Software Development Engineer & Infrastructure Engineer";
-
-const TypingSubtitle = () => {
-  const [displayed, setDisplayed] = useState("");
-  const [done, setDone] = useState(false);
-
-  useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      i++;
-      setDisplayed(subtitleFull.slice(0, i));
-      if (i >= subtitleFull.length) {
-        clearInterval(interval);
-        setDone(true);
-      }
-    }, 35);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <p className="text-xl md:text-2xl text-muted-foreground mb-4 animate-fade-in-up opacity-0 stagger-3">
-      {displayed}
-      <span className={`inline-block w-0.5 h-6 bg-primary ml-1 align-middle ${done ? "animate-pulse" : ""}`} />
-    </p>
-  );
-};
-
-const Index = () => {
-  return (
-    <Layout>
-      {/* Page 1: Hero */}
-      <section className="min-h-screen flex items-center justify-center px-4 relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-1/4 -right-1/4 w-[500px] h-[500px] rounded-full bg-primary/8 blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-accent/30 blur-3xl" />
+const Index = () => (
+  <Layout footer="email">
+    {/* Hero + "Right now" */}
+    <Container className="flex flex-wrap items-center gap-8 pb-12 pt-10 sm:gap-14 sm:pb-[88px] sm:pt-24">
+      <div className="reveal flex min-w-0 flex-[999_1_560px] flex-col gap-5 sm:gap-7">
+        <p className="inline-flex items-center gap-2 self-start rounded-full bg-panel py-1.5 pl-2 pr-3 text-[13px] font-medium text-amber-text sm:gap-2.5 sm:text-[14px]">
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber" />
+          <span>
+            Full-Stack Product Engineer · Panchkula<span className="hidden sm:inline">, India</span>
+          </span>
+        </p>
+        <h1 className="text-[38px] leading-[1.08] text-foreground sm:text-[52px] sm:leading-[1.04] lg:text-[64px]">
+          I design and build complete products, and ship them to production.
+        </h1>
+        <p className="max-w-[620px] text-[16px] leading-[1.6] text-text-2 sm:text-[19px]">
+          Bhumit Rohilla, full-stack product engineer. From a business email suite to AI platforms for government and
+          learning platforms used by institutions.
+        </p>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+          <Link to="/projects" className={btn.primary}>
+            View work
+            <ArrowRightIcon className="hidden sm:block" />
+          </Link>
+          <a
+            href={links.cv}
+            target="_blank"
+            rel="noopener"
+            onClick={() => trackResumeDownload("hero_section")}
+            className={btn.secondary}
+          >
+            Download CV
+          </a>
         </div>
+      </div>
 
-        <div className="container max-w-4xl mx-auto text-center">
-          <div className="animate-fade-in-up opacity-0 stagger-1">
-            <p className="text-primary font-medium mb-4">Hello, I'm</p>
+      <aside
+        aria-labelledby="right-now"
+        className="reveal reveal-2 flex min-w-0 flex-[1_1_360px] flex-col gap-2 rounded-[18px] bg-panel p-4 sm:gap-[18px] sm:rounded-[20px] sm:p-7"
+      >
+        <h2
+          id="right-now"
+          className="px-1 pb-0.5 pt-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-amber-text sm:p-0 sm:text-[13px]"
+        >
+          Right now
+        </h2>
+        {rightNow.map((item) => (
+          <div
+            key={item.label}
+            className="flex flex-col gap-0.5 rounded-xl bg-raised px-4 py-3.5 shadow-[0_1px_2px_rgba(16,35,43,0.06)] sm:gap-1.5 sm:rounded-[14px] sm:p-5"
+          >
+            <p className="text-[12px] text-muted-foreground sm:text-[13px]">{item.label}</p>
+            <p className="text-[15px] font-medium text-foreground sm:text-[17px]">{item.value}</p>
           </div>
-          
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 animate-fade-in-up opacity-0 stagger-2">
-            Bhumit Rohilla
-          </h1>
-          
-          <TypingSubtitle />
-          
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8 animate-fade-in-up opacity-0 stagger-4">
-            I manage <span className="text-primary font-medium">40+ production servers</span>, 
-            build anti-cheating systems, and scale platforms to handle{" "}
-            <span className="text-primary font-medium">4,000+ concurrent users</span>. 
-            Specializing in Backend Development, Infrastructure, React, and AI Integration at CodeQuotient.
-          </p>
+        ))}
+      </aside>
+    </Container>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in-up opacity-0 stagger-5">
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/projects">
-                View Projects
-                <ArrowRight className="h-4 w-4" />
+    {/* Selected work */}
+    <section aria-labelledby="work-heading" className="border-y border-border bg-card">
+      <Container className="flex flex-col gap-4 py-12 sm:gap-10 sm:py-[88px]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-3">
+            <Eyebrow>Selected work</Eyebrow>
+            <h2 id="work-heading" className="text-[30px] leading-[1.12] sm:text-[44px] sm:leading-[1.1]">
+              Products, built end to end
+            </h2>
+          </div>
+          <Link
+            to="/projects"
+            className="hidden border-b border-foreground pb-0.5 text-[15px] font-medium text-foreground hover:border-primary hover:text-primary sm:inline"
+          >
+            All project details
+          </Link>
+        </div>
+        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] gap-4 sm:gap-5">
+          {projects.map((p) => (
+            <li key={p.id}>
+              <Link
+                to={`/projects#${p.id}`}
+                className="group flex h-full flex-col gap-3 rounded-2xl border border-border bg-background p-[22px] text-foreground transition-colors hover:border-primary/40 sm:gap-[18px] sm:rounded-[18px] sm:p-8"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-display text-[14px] font-semibold text-amber-text sm:text-[15px]">{p.num}</span>
+                  <RolePill className="px-[9px] py-1 text-[12px] sm:px-2.5 sm:py-[5px] sm:text-[13px]">
+                    <span className="sm:hidden">{p.home.mobileRole}</span>
+                    <span className="hidden sm:inline">{p.home.role}</span>
+                  </RolePill>
+                </div>
+                <h3 className="text-[21px] leading-[1.2] group-hover:text-primary sm:text-[28px] sm:leading-[1.15]">
+                  {p.title}
+                </h3>
+                <p className="text-[15px] leading-[1.55] text-text-2 sm:text-[16px] sm:leading-[1.6]">
+                  <span className="sm:hidden">{p.home.mobileSummary}</span>
+                  <span className="hidden sm:inline">{p.home.summary}</span>
+                </p>
+                <div className="mt-auto hidden sm:block">
+                  <TagList items={p.home.tags} label={`${p.title} focus areas`} />
+                </div>
               </Link>
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="gap-2"
-              onClick={handleResumeDownload}
-            >
-              <Download className="h-4 w-4" />
-              Download CV
-            </Button>
-          </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
 
-          <div className="flex justify-center gap-4 animate-fade-in opacity-0" style={{ animationDelay: "0.6s" }}>
+    {/* Experience */}
+    <section aria-labelledby="experience-heading">
+      <Container className="flex flex-wrap gap-3 py-12 sm:gap-12 sm:py-[88px]">
+        <div className="flex flex-[1_1_280px] flex-col gap-3">
+          <Eyebrow>
+            <span id="experience-heading">Experience</span>
+          </Eyebrow>
+          <h2 className="hidden text-[36px] leading-[1.15] sm:block">CodeQuotient, since 2023</h2>
+        </div>
+        <ul className="flex min-w-0 flex-[999_1_560px] flex-col">
+          {roles.map((role, i) => (
+            <li
+              key={role.id}
+              className={cn(
+                "flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-border py-4 sm:gap-y-2 sm:py-6",
+                i === roles.length - 1 && "border-b",
+              )}
+            >
+              <div className="flex flex-[1_1_420px] flex-col gap-2.5">
+                <h3 className="text-[18px] sm:text-[21px]">{role.title}</h3>
+                <p className="hidden text-[16px] leading-[1.6] text-text-2 sm:block">{role.homeSummary}</p>
+              </div>
+              <p className="text-[14px] text-muted-foreground sm:text-[15px]">
+                <span className="sm:hidden">{role.company} · </span>
+                {role.period}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    {/* Skills (not part of the phone layout) */}
+    <section aria-labelledby="skills-heading" className="hidden bg-panel sm:block">
+      <Container className="flex flex-col gap-8 py-20">
+        <div className="flex flex-col gap-3">
+          <Eyebrow tone="amber">Skills</Eyebrow>
+          <h2 id="skills-heading" className="text-[36px] leading-[1.15]">
+            What I build with
+          </h2>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
+          {skillGroups.map((g) => (
+            <div key={g.name} className="flex flex-col gap-4 rounded-2xl bg-raised p-7">
+              <h3 className="text-[20px]">{g.name}</h3>
+              <p className="text-[15px] leading-[1.75] text-text-2">{g.list}</p>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    {/* Contact CTA */}
+    <Container className="pb-10 sm:py-24">
+      <section
+        aria-labelledby="cta-heading"
+        className="flex flex-col gap-3.5 rounded-[20px] bg-invert px-6 py-8 text-invert-foreground dark:border dark:border-border sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-8 sm:rounded-[24px] sm:p-14"
+      >
+        <div className="flex flex-col gap-3.5 sm:flex-[1_1_420px]">
+          <h2 id="cta-heading" className="text-[28px] leading-[1.12] text-invert-foreground sm:text-[40px] sm:leading-[1.1]">
+            Let's build something.
+          </h2>
+          <p className="text-[15px] leading-[1.6] text-invert-muted sm:text-[17px]">Have something in mind? Email me.</p>
+        </div>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+          <a href={`mailto:${links.email}`} onClick={() => trackSocialClick("email", "home_cta")} className={btn.amber}>
+            Email me
+          </a>
+          <div className="flex gap-2.5 sm:contents">
             <a
-              href="https://github.com/bhumitrohilla"
+              href={links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all hover:scale-110"
-              aria-label="GitHub"
-              onClick={() => trackSocialClick("github", "hero")}
+              onClick={() => trackSocialClick("linkedin", "home_cta")}
+              className={cn(btn.onInvert, "flex-1 sm:flex-none")}
             >
-              <Github className="h-5 w-5" />
+              LinkedIn
             </a>
             <a
-              href="https://linkedin.com/in/bhumitrohilla"
+              href={links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all hover:scale-110"
-              aria-label="LinkedIn"
-              onClick={() => trackSocialClick("linkedin", "hero")}
+              onClick={() => trackSocialClick("github", "home_cta")}
+              className={cn(btn.onInvert, "flex-1 sm:flex-none")}
             >
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href="mailto:bhumit73rohilla@gmail.com"
-              className="p-3 rounded-full bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all hover:scale-110"
-              aria-label="Email"
-              onClick={() => trackSocialClick("email", "hero")}
-            >
-              <Mail className="h-5 w-5" />
+              GitHub
             </a>
           </div>
         </div>
       </section>
-
-      {/* Page 2: About Me */}
-      <section className="min-h-screen flex items-center justify-center px-4 bg-secondary/30">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            {/* Left: About text */}
-            <div>
-              <p className="text-primary font-medium uppercase tracking-wider text-sm mb-4">About Me</p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-8 leading-tight">
-                Building scalable systems that serve thousands
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                I'm a Software Development Engineer at CodeQuotient, an ed-tech company where I wear many hats — from building AI-powered interview systems to managing large-scale infrastructure for proctored exams serving thousands of students simultaneously.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm passionate about system design, performance optimization, and building robust, scalable platforms.
-              </p>
-            </div>
-
-            {/* Right: Stats grid */}
-            <div className="grid grid-cols-2 gap-5">
-              <div className="p-8 rounded-2xl bg-background border border-border text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-3">40+</div>
-                <div className="text-sm text-muted-foreground font-medium">Production Servers</div>
-              </div>
-              <div className="p-8 rounded-2xl bg-background border border-border text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-3">4,000+</div>
-                <div className="text-sm text-muted-foreground font-medium">Concurrent Users</div>
-              </div>
-              <div className="p-8 rounded-2xl bg-background border border-border text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-3">10K+</div>
-                <div className="text-sm text-muted-foreground font-medium">Platform Users</div>
-              </div>
-              <div className="p-8 rounded-2xl bg-background border border-border text-center">
-                <div className="text-4xl md:text-5xl font-bold text-primary mb-3">70%</div>
-                <div className="text-sm text-muted-foreground font-medium">Violation Reduction</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </Layout>
-  );
-};
+    </Container>
+  </Layout>
+);
 
 export default Index;

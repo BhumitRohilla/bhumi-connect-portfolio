@@ -2,83 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Bhumit Rohilla Portfolio - Navy Blue Design System */
+/* Bhumit Rohilla design tokens (from the Claude Design canvas). Hex values in comments. */
+
+/* Inter variable (latin subset, OFL). Body text. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Instrument Sans 500 + 600 (latin subset, OFL). Headings, name, project numbers. */
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/instrument-sans-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/instrument-sans-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 42.9 100% 98.6%; /* #FFFDF8 */
+    --foreground: 197.8 45.8% 11.6%; /* #10232B text */
+    --text-2: 197 22.9% 30.8%; /* #41545C secondary */
+    --text-3: 195.5 22.9% 22.4%; /* #2C3F46 tag / summary text */
+    --muted-foreground: 197.5 11.8% 40%; /* #5A6B72 */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 0 0% 100%; /* #FFFFFF white cards */
+    --card-foreground: 197.8 45.8% 11.6%;
+    --panel: 41.1 100% 93.1%; /* #FFF4DC cream panels */
+    --raised: 0 0% 100%; /* cards sitting on a cream panel */
+    --tag: 43.6 37.9% 94.3%; /* #F4F1E9 */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --border: 44 25.4% 88.4%; /* #E9E5DA */
+    --divider: 44 30.4% 92.2%; /* #F1EEE6 list rules */
 
-    --primary: 221 83% 53%;
+    --primary: 192.6 86.1% 28.2%; /* #0A6C86 link hover, focus */
     --primary-foreground: 0 0% 100%;
+    --button: 197.8 45.8% 11.6%; /* #10232B */
+    --button-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --amber: 39.9 100% 48%; /* #F5A300 nav underline, dots, Email me */
+    --amber-foreground: 197.8 45.8% 11.6%; /* text on amber */
+    --amber-text: 39.1 100% 27.1%; /* #8A5A00 */
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    /* dark "Let's build something" card */
+    --invert: 197.8 45.8% 11.6%; /* #10232B */
+    --invert-foreground: 0 0% 100%;
+    --invert-muted: 197.1 13.7% 81.6%; /* #C9D3D7 */
+    --invert-border: 197 22.9% 30.8%; /* #41545C */
 
-    --accent: 221 83% 96%;
-    --accent-foreground: 221 83% 40%;
-
-    --destructive: 0 84% 60%;
+    /* shadcn tokens kept for components/ui */
+    --popover: 0 0% 100%;
+    --popover-foreground: 197.8 45.8% 11.6%;
+    --secondary: 43.6 37.9% 94.3%;
+    --secondary-foreground: 197.8 45.8% 11.6%;
+    --muted: 43.6 37.9% 94.3%;
+    --accent: 41.1 100% 93.1%;
+    --accent-foreground: 197.8 45.8% 11.6%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
+    --input: 44 25.4% 88.4%;
+    --ring: 192.6 86.1% 28.2%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
-
-    --radius: 0.5rem;
-
-    /* Custom portfolio tokens */
-    --navy: 222 47% 11%;
-    --navy-light: 221 39% 20%;
-    --royal-blue: 221 83% 53%;
-    --royal-blue-light: 221 83% 60%;
-    --royal-blue-dark: 221 83% 40%;
+    --radius: 10px;
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    --background: 220 15.8% 3.7%; /* #08090B */
+    --foreground: 212.7 25.6% 91.6%; /* #E4E9EF */
+    --text-2: 213.3 16.7% 76.5%; /* #B8C1CB */
+    --text-3: 213.3 21.4% 83.5%; /* #CDD4DD */
+    --muted-foreground: 215 13.5% 65.1%; /* #9AA4B2 */
 
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
+    --card: 216 12.8% 7.6%; /* #111316 surface */
+    --card-foreground: 212.7 25.6% 91.6%;
+    --panel: 216 12.8% 7.6%; /* #111316 */
+    --raised: 216 12.5% 12.5%; /* #1C1F24 */
+    --tag: 216 12.5% 12.5%; /* #1C1F24 */
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
+    --border: 216 12.8% 15.3%; /* #22262C */
+    --divider: 216 12.8% 13%;
 
-    --primary: 221 83% 53%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 181.9 95.9% 38.6%; /* #04BBC1 */
+    --primary-foreground: 220 15.8% 3.7%;
+    --button: 181.9 95.9% 38.6%; /* #04BBC1 */
+    --button-foreground: 220 15.8% 3.7%; /* #08090B */
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --amber: 36.1 89.4% 55.5%; /* #F3A228 */
+    --amber-foreground: 220 15.8% 3.7%;
+    --amber-text: 36.1 89.4% 55.5%; /* #F3A228 */
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --invert: 216 12.8% 7.6%; /* #111316 */
+    --invert-foreground: 212.7 25.6% 91.6%;
+    --invert-muted: 215 13.5% 65.1%;
+    --invert-border: 216 12.8% 22%;
 
-    --accent: 221 83% 20%;
-    --accent-foreground: 221 83% 80%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 221 83% 53%;
-
-    /* Custom portfolio tokens */
-    --navy: 222 47% 11%;
-    --navy-light: 221 39% 20%;
-    --royal-blue: 221 83% 53%;
-    --royal-blue-light: 221 83% 60%;
-    --royal-blue-dark: 221 83% 40%;
+    --popover: 216 12.8% 7.6%;
+    --popover-foreground: 212.7 25.6% 91.6%;
+    --secondary: 216 12.5% 12.5%;
+    --secondary-foreground: 212.7 25.6% 91.6%;
+    --muted: 216 12.5% 12.5%;
+    --accent: 216 12.5% 12.5%;
+    --accent-foreground: 212.7 25.6% 91.6%;
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 220 15.8% 3.7%;
+    --input: 216 12.8% 22%;
+    --ring: 181.9 95.9% 38.6%;
   }
 }
 
@@ -87,56 +132,54 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
+  html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  html {
-    scroll-behavior: smooth;
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-medium;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
   }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+  .reveal {
+    animation: fade-in-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-
-  .animate-fade-in {
-    animation: fade-in 0.6s ease-out forwards;
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
-  }
-
-  .animate-slide-in-left {
-    animation: slide-in-left 0.6s ease-out forwards;
-  }
-
-  .animate-slide-in-right {
-    animation: slide-in-right 0.6s ease-out forwards;
-  }
-
-  .stagger-1 { animation-delay: 0.1s; }
-  .stagger-2 { animation-delay: 0.2s; }
-  .stagger-3 { animation-delay: 0.3s; }
-  .stagger-4 { animation-delay: 0.4s; }
-  .stagger-5 { animation-delay: 0.5s; }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  .reveal-1 { animation-delay: 0.05s; }
+  .reveal-2 { animation-delay: 0.1s; }
+  .reveal-3 { animation-delay: 0.15s; }
+  .reveal-4 { animation-delay: 0.2s; }
+  .reveal-5 { animation-delay: 0.25s; }
 }
 
 @keyframes fade-in-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -144,24 +187,14 @@
   }
 }
 
-@keyframes slide-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

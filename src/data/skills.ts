@@ -1,35 +1,26 @@
-export interface SkillCategory {
+// Copy from the Claude Design canvas: Skills.dc.html (tags) and Main.dc.html (sentence lists).
+
+export interface SkillGroup {
   name: string;
-  skills: string[];
+  items: string[];
+  /** Home page shows each group as one sentence-style list */
+  list: string;
 }
 
-export const skillCategories: SkillCategory[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    name: "Languages",
-    skills: ["JavaScript", "TypeScript", "Go", "Python"],
+    name: "Product",
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express", "MongoDB", "PostgreSQL", "Redis", "BullMQ", "Electron", "Tailwind CSS"],
+    list: "React, Next.js, TypeScript, JavaScript, Node.js, Express, MongoDB, PostgreSQL, Redis, BullMQ, Electron, Tailwind CSS",
   },
   {
-    name: "Backend",
-    skills: ["Node.js", "Express", "Go Fiber", "Next.js", "REST APIs"],
-  },
-  {
-    name: "AI/ML",
-    skills: ["LangChain", "LangGraph", "OpenAI API", "Vertex AI", "RAG Systems"],
-  },
-  {
-    name: "Databases",
-    skills: ["MongoDB", "PostgreSQL", "Redis", "Elasticsearch"],
-  },
-  {
-    name: "Frontend",
-    skills: ["React", "React Native", "Next.js", "Zustand", "Ant Design", "Tailwind CSS", "Shadcn UI"],
+    name: "AI",
+    items: ["Computer vision", "Model training", "Speech-to-text", "Speaker recognition", "Retrieval with citations", "LLM integration", "LangChain", "LangGraph"],
+    list: "Computer vision, model training, speech-to-text, speaker recognition, retrieval with citations, LLM integration, LangChain, LangGraph",
   },
   {
     name: "Infrastructure",
-    skills: ["DigitalOcean", "Nginx", "Load Balancers", "SSL/TLS", "Auto-scaling", "Grafana", "Loki", "PM2", "S3"],
-  },
-  {
-    name: "DevOps & Tools",
-    skills: ["Docker", "CI/CD", "Git", "Linux", "Shell Scripting", "Cloudflare", "Firebase"],
+    items: ["Auto-scaling", "Edge devices", "Docker", "CI/CD", "Nginx", "Monitoring", "Linux", "Cloudflare"],
+    list: "Auto-scaling, edge devices, Docker, CI/CD, Nginx, monitoring, Linux, Cloudflare",
   },
 ];

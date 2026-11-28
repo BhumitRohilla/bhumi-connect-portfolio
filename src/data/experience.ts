@@ -1,32 +1,37 @@
-export interface Experience {
+// Copy from the Claude Design canvas: Experience.dc.html and the Experience section of Main.dc.html.
+
+export interface Role {
   id: string;
   title: string;
   company: string;
   location: string;
   period: string;
-  type: "work" | "education";
-  description: string;
-  achievements: string[];
+  /** One-line summary on the home page */
+  homeSummary: string;
+  points: string[];
 }
 
-export const experiences: Experience[] = [
+export interface Degree {
+  id: string;
+  title: string;
+  period: string;
+}
+
+export const roles: Role[] = [
   {
     id: "codequotient-sde",
     title: "Software Development Engineer",
     company: "CodeQuotient",
     location: "Panchkula, Haryana",
     period: "Jan 2024 – Present",
-    type: "work",
-    description: "Building scalable web applications and AI-powered systems for education technology platform.",
-    achievements: [
-      "Architected and managed 40+ production servers on DigitalOcean with $27K annual infrastructure budget",
-      "Built proctoring platform supporting 2,000–4,000+ concurrent exam sessions with WebSocket real-time monitoring",
-      "Developed anti-cheating system with VM detection, screen capture protection, and DLL injection countermeasures — reducing violations by 70%",
-      "Created AI-powered interview system using LangGraph and LangChain with multi-turn conversation support",
-      "Built cross-platform Student IDE with ElectronJS (10,000+ users) — code signing, auto-updates, anti-tampering",
-      "Implemented auto-scaling architecture that dynamically provisions servers based on exam load",
-      "Designed centralized auth service with Redis sessions across 5+ apps, achieving 20% faster response times",
-      "Set up Grafana + Loki monitoring for real-time system observability",
+    homeSummary:
+      "Lead the desktop exam app, built proctoring for live exams, worked on infrastructure for large live exams, and lead the LMS migration to React.",
+    points: [
+      "Lead development of the desktop exam app, which I originally built.",
+      "Built proctoring and suspicious-activity detection for live exams.",
+      "Worked on the infrastructure that runs large live exams reliably.",
+      "Added assignments to the LMS and lead its frontend migration to React.",
+      "Designed and built two AI platforms solo: a legislative-assembly knowledge repository and a city-monitoring system.",
     ],
   },
   {
@@ -35,32 +40,17 @@ export const experiences: Experience[] = [
     company: "CodeQuotient",
     location: "Panchkula, Haryana",
     period: "Jun 2023 – Jan 2024",
-    type: "work",
-    description: "Trained in full-stack development with focus on modern JavaScript ecosystem and best practices.",
-    achievements: [
-      "Contributed to production proctoring platform serving thousands of concurrent sessions for institutions like Chitkara University",
-      "Implemented WebSocket-based real-time communication for live exam monitoring",
-      "Built REST APIs and microservices using Node.js and Express",
+    homeSummary: "Built REST APIs and real-time monitoring for the exam platform with Node.js and Express.",
+    points: [
+      "Worked on the exam platform's real-time monitoring and APIs.",
+      "Built REST APIs and services with Node.js and Express.",
     ],
   },
-  {
-    id: "msc-cs",
-    title: "MSc Computer Science",
-    company: "MDU, Rohtak",
-    location: "Rohtak, India",
-    period: "2021 – 2023",
-    type: "education",
-    description: "Master's degree in Computer Science with focus on software engineering and algorithms.",
-    achievements: [],
-  },
-  {
-    id: "bsc-math",
-    title: "BSc Mathematics",
-    company: "MDU, Rohtak",
-    location: "Rohtak, India",
-    period: "2018 – 2021",
-    type: "education",
-    description: "Bachelor's degree in Mathematics providing strong foundation in logical thinking and problem-solving.",
-    achievements: [],
-  },
+];
+
+export const educationInstitution = "MDU, Rohtak";
+
+export const education: Degree[] = [
+  { id: "msc-cs", title: "MSc Computer Science", period: "2021 – 2023" },
+  { id: "bsc-math", title: "BSc Mathematics", period: "2018 – 2021" },
 ];

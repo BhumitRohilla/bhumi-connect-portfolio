@@ -1,56 +1,42 @@
-// Copy from the Claude Design canvas: Experience.dc.html and the Experience section of Main.dc.html.
+// Copy from the "Version 2 — personal" canvas: PExperience.dc.html.
 
 export interface Role {
   id: string;
   title: string;
-  company: string;
-  location: string;
   period: string;
-  /** One-line summary on the home page */
-  homeSummary: string;
+  where: string;
   points: string[];
-}
-
-export interface Degree {
-  id: string;
-  title: string;
-  period: string;
 }
 
 export const roles: Role[] = [
   {
-    id: "codequotient-sde",
+    id: "sde",
     title: "Software Development Engineer",
-    company: "CodeQuotient",
-    location: "Panchkula, Haryana",
-    period: "Jan 2024 – Present",
-    homeSummary:
-      "Lead the desktop exam app, built proctoring for live exams, worked on infrastructure for large live exams, and lead the LMS migration to React.",
+    period: "jan 2024 — now",
+    where: "CodeQuotient · Panchkula, Haryana",
     points: [
-      "Lead development of the desktop exam app, which I originally built.",
-      "Built proctoring and suspicious-activity detection for live exams.",
-      "Worked on the infrastructure that runs large live exams reliably.",
-      "Added assignments to the LMS and lead its frontend migration to React.",
-      "Designed and built two AI platforms solo: a legislative-assembly knowledge repository and a city-monitoring system.",
+      "Built the first version of the desktop exam app, and still work on it.",
+      "Added suspicious-activity detection to the proctoring system.",
+      "Worked on scaling the infrastructure for large live exams.",
+      "Added features to the compiler that runs and grades students' code.",
+      "Added assignments to the LMS, and I'm moving its frontend from EJS to React.",
+      "Built two AI products on my own: an archive for a legislative assembly and a city-monitoring platform.",
     ],
   },
   {
-    id: "codequotient-trainee",
+    id: "trainee",
     title: "SDE Trainee",
-    company: "CodeQuotient",
-    location: "Panchkula, Haryana",
-    period: "Jun 2023 – Jan 2024",
-    homeSummary: "Built REST APIs and real-time monitoring for the exam platform with Node.js and Express.",
-    points: [
-      "Worked on the exam platform's real-time monitoring and APIs.",
-      "Built REST APIs and services with Node.js and Express.",
-    ],
+    period: "jun 2023 — jan 2024",
+    where: "CodeQuotient · Panchkula, Haryana",
+    points: ["Built REST APIs and services with Node.js and Express.", "Worked on real-time monitoring for the exam platform."],
   },
 ];
 
-export const educationInstitution = "MDU, Rohtak";
-
-export const education: Degree[] = [
-  { id: "msc-cs", title: "MSc Computer Science", period: "2021 – 2023" },
-  { id: "bsc-math", title: "BSc Mathematics", period: "2018 – 2021" },
-];
+export const educationBlock = {
+  period: "2018 — 2023",
+  where: "MDU, Rohtak",
+  degrees: [
+    { period: "2021 — 2023", title: "MSc Computer Science" },
+    { period: "2018 — 2021", title: "BSc Mathematics" },
+  ],
+};

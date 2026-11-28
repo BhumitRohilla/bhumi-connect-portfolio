@@ -26,7 +26,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/projects": {
     title: "Work — Bhumit Rohilla",
     description:
-      "Products I've built and helped build: a learning and testing platform, a business email and workspace suite, the Vidhan Sabha Digital Knowledge Repository and Urban Vision.",
+      "Things I've shipped: a Learning & Testing Platform, a Business Email & Workspace Suite, an AI Archive for a Legislative Assembly and an AI City-Monitoring Platform.",
   },
   "/experience": {
     title: "Experience — Bhumit Rohilla",

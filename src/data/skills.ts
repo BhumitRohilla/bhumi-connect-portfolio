@@ -1,26 +1,22 @@
-// Copy from the Claude Design canvas: Skills.dc.html (tags) and Main.dc.html (sentence lists).
+// Copy from the "Version 2 — personal" canvas: PSkills.dc.html.
 
-export interface SkillGroup {
-  name: string;
-  items: string[];
-  /** Home page shows each group as one sentence-style list */
-  list: string;
-}
-
-export const skillGroups: SkillGroup[] = [
+export const skillGroups = [
   {
+    num: "01",
     name: "Product",
-    items: ["React", "Next.js", "TypeScript", "JavaScript", "Node.js", "Express", "MongoDB", "PostgreSQL", "Redis", "BullMQ", "Electron", "Tailwind CSS"],
+    blurb: "What people use, and the APIs underneath.",
     list: "React, Next.js, TypeScript, JavaScript, Node.js, Express, MongoDB, PostgreSQL, Redis, BullMQ, Electron, Tailwind CSS",
   },
   {
+    num: "02",
     name: "AI",
-    items: ["Computer vision", "Model training", "Speech-to-text", "Speaker recognition", "Retrieval with citations", "LLM integration", "LangChain", "LangGraph"],
+    blurb: "Models I train and models I build on.",
     list: "Computer vision, model training, speech-to-text, speaker recognition, retrieval with citations, LLM integration, LangChain, LangGraph",
   },
   {
+    num: "03",
     name: "Infrastructure",
-    items: ["Auto-scaling", "Edge devices", "Docker", "CI/CD", "Nginx", "Monitoring", "Linux", "Cloudflare"],
+    blurb: "Where it all runs.",
     list: "Auto-scaling, edge devices, Docker, CI/CD, Nginx, monitoring, Linux, Cloudflare",
   },
 ];

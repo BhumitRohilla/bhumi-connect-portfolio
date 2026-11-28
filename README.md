@@ -38,9 +38,14 @@ If a host serves the wrong file, the page renders client-side instead of throwin
 
 ## Design
 
-The UI follows the "Portfolio redesign" Claude Design canvas. Colours live as CSS variables in
-`src/index.css` (light and dark), mapped to Tailwind names in `tailwind.config.ts`. Shared pieces
-(`Container`, `Eyebrow`, `RolePill`, `TagList`, button styles) are in `src/components/ui-kit.tsx`.
+The UI follows the "Version 2 — personal" page of the Claude Design canvas. Light mode only.
+Colours are CSS variables in `src/index.css`, mapped to Tailwind names (`paper`, `ink`, `body`, `muted`,
+`rule`, `highlight`, `amber-text`) in `tailwind.config.ts`. Fonts (self-hosted in `public/fonts/`):
+Bricolage Grotesque for headings, Inter for body, JetBrains Mono for labels, Caveat for handwritten notes.
+`.mark` is the yellow marker behind key words; `.note` is a handwritten note.
+
+The four project animations live in `src/components/illustrations/`. Each loops through numbered steps on a
+timer that only runs while it is on screen, and shows its final frame under `prefers-reduced-motion`.
 
 ## Link preview image
 

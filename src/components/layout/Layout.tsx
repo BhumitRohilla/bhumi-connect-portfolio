@@ -1,12 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Navbar } from "./Navbar";
-import { Footer, type FooterVariant } from "./Footer";
+import { Navbar, type Tone } from "./Navbar";
 import { applyHead } from "@/lib/seo-client";
 
 interface LayoutProps {
   children: React.ReactNode;
-  footer?: FooterVariant;
+  /** Each page renders its own footer (they differ per page in the design). */
+  footer?: React.ReactNode;
+  tone?: Tone;
 }
 
 /** Keeps every <head> tag (title, description, canonical, Open Graph, Twitter, JSON-LD) in sync
@@ -30,22 +31,29 @@ const ScrollToTop = () => {
   return null;
 };
 
-export const Layout = ({ children, footer = "get-in-touch" }: LayoutProps) => {
+export const Layout = ({ children, footer, tone = "light" }: LayoutProps) => {
   useRouteMeta();
+  // Paint the page background (incl. the scrollbar gutter and overscroll) to match dark pages.
+  useEffect(() => {
+    document.documentElement.style.backgroundColor = tone === "dark" ? "#141414" : "";
+    return () => {
+      document.documentElement.style.backgroundColor = "";
+    };
+  }, [tone]);
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className={tone === "dark" ? "on-dark flex min-h-screen flex-col bg-ink text-paper" : "flex min-h-screen flex-col"}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:text-foreground focus:shadow"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-paper focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ink focus:shadow"
       >
         Skip to content
       </a>
       <ScrollToTop />
-      <Navbar />
+      <Navbar tone={tone} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer variant={footer} />
+      {footer}
     </div>
   );
 };

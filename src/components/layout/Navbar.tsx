@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { links } from "@/data/site";
 import { trackResumeDownload } from "@/lib/posthog";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "Work", path: "/projects" },
-  { name: "Experience", path: "/experience" },
-  { name: "Skills", path: "/skills" },
-  { name: "Contact", path: "/contact" },
+  { name: "work", path: "/projects" },
+  { name: "experience", path: "/experience" },
+  { name: "skills", path: "/skills" },
+  { name: "contact", path: "/contact" },
 ];
 
 /** Hide the header while scrolling down, bring it back as soon as the user scrolls up. */
@@ -37,18 +36,18 @@ const useHideOnScroll = (locked: boolean) => {
   return hidden && !locked;
 };
 
-export const Navbar = () => {
+export type Tone = "light" | "dark";
+
+export const Navbar = ({ tone = "light" }: { tone?: Tone }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
   const hidden = useHideOnScroll(isOpen);
   const headerRef = useRef<HTMLElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const dark = tone === "dark";
 
-  // Close on navigation.
   useEffect(() => setIsOpen(false), [pathname]);
 
-  // Escape and outside clicks close the menu.
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -68,89 +67,77 @@ export const Navbar = () => {
     };
   }, [isOpen]);
 
+  const activeLine = "underline decoration-highlight decoration-[3px] underline-offset-[6px]";
+  const cvLink = (source: string, className?: string) => (
+    <a
+      href={links.cv}
+      target="_blank"
+      rel="noopener"
+      onClick={() => trackResumeDownload(source)}
+      className={cn("underline underline-offset-4", className)}
+    >
+      cv.pdf ↓
+    </a>
+  );
+
   return (
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md transition-transform duration-300 ease-out",
+        "sticky top-0 z-50 font-mono text-[13px] tracking-[0.02em] transition-transform duration-300 ease-out",
+        dark ? "on-dark bg-ink text-paper" : "bg-paper text-ink",
         hidden && "-translate-y-full",
       )}
     >
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-5 py-3 sm:px-8 md:py-[18px]"
-      >
-        <Link to="/" className="font-display text-[17px] font-semibold tracking-normal text-foreground hover:text-primary">
-          Bhumit Rohilla
+      <nav aria-label="Main" className="mx-auto flex max-w-page items-center justify-between gap-6 px-5 py-3.5 md:px-10 md:py-7">
+        <Link to="/" className="font-medium no-underline">
+          bhumit rohilla
         </Link>
 
-        {/* Desktop */}
-        <div className="hidden items-center gap-7 text-[15px] md:flex">
-          {navLinks.map((link) => {
-            const active = pathname === link.path;
+        <ul className="hidden items-center gap-7 md:flex">
+          {navLinks.map((l) => {
+            const active = pathname === l.path;
             return (
-              <Link
-                key={link.path}
-                to={link.path}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "border-b-2 pb-0.5 transition-colors hover:text-primary",
-                  active ? "border-amber font-medium text-foreground" : "border-transparent text-text-2",
-                )}
-              >
-                {link.name}
-              </Link>
+              <li key={l.path}>
+                <Link to={l.path} aria-current={active ? "page" : undefined} className={active ? activeLine : "no-underline"}>
+                  {l.name}
+                </Link>
+              </li>
             );
           })}
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <a
-              href={links.cv}
-              target="_blank"
-              rel="noopener"
-              onClick={() => trackResumeDownload("navbar_desktop")}
-              className="inline-flex min-h-[44px] items-center rounded-[10px] bg-button px-4 font-medium text-button-foreground transition-opacity hover:opacity-90"
-            >
-              Download CV
-            </a>
-          </div>
-        </div>
+          <li>{cvLink("navbar_desktop")}</li>
+        </ul>
 
-        {/* Phone / small tablet */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            ref={buttonRef}
-            type="button"
-            onClick={() => setIsOpen((o) => !o)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-border bg-card text-foreground"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <path
-                d="M4 7h16"
-                className="origin-center transition-transform duration-300 [transform-box:fill-box]"
-                style={{ transform: isOpen ? "translateY(5px) rotate(45deg)" : undefined }}
-              />
-              <path d="M4 12h16" className="transition-opacity duration-200" style={{ opacity: isOpen ? 0 : 1 }} />
-              <path
-                d="M4 17h16"
-                className="origin-center transition-transform duration-300 [transform-box:fill-box]"
-                style={{ transform: isOpen ? "translateY(-5px) rotate(-45deg)" : undefined }}
-              />
-            </svg>
-          </button>
-        </div>
+        <button
+          ref={buttonRef}
+          type="button"
+          onClick={() => setIsOpen((o) => !o)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className={cn(
+            "inline-flex h-11 w-11 items-center justify-center rounded-full border md:hidden",
+            dark ? "border-dark-rule" : "border-rule",
+          )}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path
+              d="M4 9h16"
+              className="origin-center transition-transform duration-300 [transform-box:fill-box]"
+              style={{ transform: isOpen ? "translateY(3px) rotate(45deg)" : undefined }}
+            />
+            <path
+              d="M4 15h16"
+              className="origin-center transition-transform duration-300 [transform-box:fill-box]"
+              style={{ transform: isOpen ? "translateY(-3px) rotate(-45deg)" : undefined }}
+            />
+          </svg>
+        </button>
       </nav>
 
-      {/* Animated dropdown: grid-rows 0fr -> 1fr slides the height, plus a fade. */}
+      {/* Animated dropdown: grid-rows 0fr -> 1fr slides the height open, plus a fade. */}
       <div
         id="mobile-menu"
-        ref={menuRef}
-        // Closed menu stays in the DOM for the animation but is out of tab order and the a11y tree.
-        // React 18 passes `inert` through as a plain attribute, so "" = on, undefined = off.
         {...({ inert: isOpen ? undefined : "" } as Record<string, string | undefined>)}
         className={cn(
           "grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden",
@@ -158,39 +145,30 @@ export const Navbar = () => {
         )}
       >
         <div className="overflow-hidden">
-          <div
+          <ul
             className={cn(
-              "mx-auto flex max-w-[1180px] flex-col border-t border-border px-5 py-3 transition-transform duration-300 ease-out sm:px-8",
+              "mx-5 flex flex-col border-t pb-4 transition-transform duration-300 ease-out",
+              dark ? "border-dark-rule" : "border-ink",
               isOpen ? "translate-y-0" : "-translate-y-2",
             )}
           >
-            {navLinks.map((link) => {
-              const active = pathname === link.path;
+            {navLinks.map((l) => {
+              const active = pathname === l.path;
               return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex min-h-[48px] items-center border-b border-divider text-[16px] hover:text-primary",
-                    active ? "font-medium text-foreground" : "text-text-2",
-                  )}
-                >
-                  <span className={cn("border-b-2 pb-0.5", active ? "border-amber" : "border-transparent")}>{link.name}</span>
-                </Link>
+                <li key={l.path} className={cn("border-b", dark ? "border-dark-rule" : "border-rule")}>
+                  <Link
+                    to={l.path}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className="flex min-h-[52px] items-center text-[15px] no-underline"
+                  >
+                    <span className={active ? activeLine : undefined}>{l.name}</span>
+                  </Link>
+                </li>
               );
             })}
-            <a
-              href={links.cv}
-              target="_blank"
-              rel="noopener"
-              onClick={() => trackResumeDownload("navbar_mobile")}
-              className="mb-2 mt-4 inline-flex min-h-[48px] items-center justify-center rounded-[10px] bg-button font-medium text-button-foreground"
-            >
-              Download CV
-            </a>
-          </div>
+            <li>{cvLink("navbar_mobile", "flex min-h-[52px] items-center text-[15px]")}</li>
+          </ul>
         </div>
       </div>
     </header>

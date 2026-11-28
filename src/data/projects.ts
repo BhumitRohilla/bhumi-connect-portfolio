@@ -1,25 +1,19 @@
-// Copy from the Claude Design canvas: Work.dc.html (project page),
-// Main.dc.html (home cards) and Mobile.dc.html (home cards on phones).
+// Copy from the "Version 2 — personal" Claude Design canvas:
+// Personal.dc.html (home), PMobile.dc.html (home on phones), PWork.dc.html (work page).
+
+export type IllustrationKind = "learn" | "mail" | "archive" | "city";
 
 export interface Project {
   id: string;
   num: string;
   title: string;
-  /** Work page */
-  subtitle: string;
-  role: string;
-  summary: string;
-  points: { k: string; v: string }[];
-  tags: string[];
-  /** Home cards */
-  home: {
-    role: string;
-    summary: string;
-    tags: string[];
-    /** Phone layout: shorter role and summary */
-    mobileRole: string;
-    mobileSummary: string;
-  };
+  illustration: IllustrationKind;
+  /** e.g. "built solo · live" */
+  meta: string;
+  /** handwritten note, if any */
+  note?: string;
+  home: { summary: string; mobileSummary: string; stack: string };
+  work: { kind: string; story: string; stack: string; points: { k: string; v: string }[] };
 }
 
 export const projects: Project[] = [
@@ -27,108 +21,108 @@ export const projects: Project[] = [
     id: "learning-testing-platform",
     num: "01",
     title: "Learning & Testing Platform",
-    subtitle: "CodeQuotient",
-    role: "Core contributor",
-    summary:
-      "A platform where institutions run courses, coding and academic tests, and proctored exams in one place, used by thousands of students at once during live exams.",
-    points: [
-      { k: "Desktop exam app", v: "Built the original version and now lead its development." },
-      { k: "Proctoring", v: "Built the suspicious-activity detection that flags integrity issues during live exams." },
-      { k: "Live exams at scale", v: "Worked on the infrastructure that keeps the platform stable when large exams run at the same time." },
-      { k: "Code execution", v: "Added features to the compiler that runs and grades students' code." },
-      { k: "Learning", v: "Added assignments to the LMS, and now leading its frontend migration to React." },
-    ],
-    tags: [
-      "Secure desktop clients",
-      "Real-time monitoring",
-      "High-concurrency systems",
-      "Code execution and grading",
-      "Incremental frontend migration",
-    ],
+    illustration: "learn",
+    meta: "core contributor · CodeQuotient",
     home: {
-      role: "Core contributor · CodeQuotient",
       summary:
-        "A platform where institutions run courses, coding and academic tests, and proctored exams in one place, used by thousands of students at once during live exams.",
-      tags: ["Secure desktop clients", "High-concurrency systems", "Code execution"],
-      mobileRole: "Core contributor",
+        "Where institutions run courses, coding tests and proctored exams, with thousands of students at once. I built the first version of the desktop exam app, added suspicious-activity detection, and I'm moving the LMS to React.",
       mobileSummary:
-        "Courses, coding and academic tests, and proctored exams for institutions, used by thousands of students at once.",
+        "Courses, coding tests and proctored exams for institutions. I built the first version of the desktop exam app.",
+      stack: "Electron · React · Node.js · real-time monitoring · code execution",
+    },
+    work: {
+      kind: "learning + assessments",
+      story:
+        "Institutions run courses, coding tests and proctored exams here, with thousands of students at once. I built the first version of the desktop exam app and still work on it.",
+      stack: "Electron · React · Node.js · WebSocket · MongoDB",
+      points: [
+        { k: "desktop app", v: "Built the first version, and still work on it." },
+        { k: "proctoring", v: "Added suspicious-activity detection to the proctoring system." },
+        { k: "live exams", v: "Worked on scaling the infrastructure for large live exams." },
+        { k: "code execution", v: "Added features to the compiler that runs and grades students' code." },
+        { k: "lms", v: "Added assignments, and I'm moving the frontend from EJS to React." },
+      ],
     },
   },
   {
     id: "email-workspace-suite",
     num: "02",
     title: "Business Email & Workspace Suite",
-    subtitle: "Business email and workspace suite · live product",
-    role: "Designed and built solo",
-    summary:
-      "An affordable alternative to Google Workspace for small Indian businesses, with email on their own domain plus chat, meetings, calendar and files. Teams of up to five use it free.",
-    points: [
-      { k: "Full workspace", v: "Mail, chat and spaces, video meetings and calls, calendars, contacts and Drive in one installable app." },
-      { k: "Domain health", v: "Ongoing MX, DKIM, SPF and DMARC checks, with sending paused automatically if a domain's reputation drops." },
-      { k: "Mail is never lost", v: "When a team runs out of space, new mail is held for a few days instead of bounced." },
-      { k: "Admin console", v: "People, groups, aliases, storage, billing, security and signatures." },
-      { k: "Email API and AI", v: "HTTPS and SMTP sending, a Node SDK and webhooks; AI drafts that the user always sends." },
-    ],
-    tags: ["Email deliverability", "Multi-tenant SaaS", "Real-time communication", "API design", "Safe AI permissions"],
+    illustration: "mail",
+    meta: "built solo · live",
+    note: "running live today",
     home: {
-      role: "Built solo · live",
       summary:
-        "An affordable alternative to Google Workspace for small Indian businesses: email on their own domain, plus chat, meetings, calendar and files.",
-      tags: ["Email deliverability", "Multi-tenant SaaS", "API design"],
-      mobileRole: "Built solo · live",
-      mobileSummary: "An affordable alternative to Google Workspace for small Indian businesses.",
+        "Google Workspace, but affordable for small Indian businesses: mail on their own domain, chat, meetings, calendar and files. Mail is held, never bounced, when a team runs out of space.",
+      mobileSummary: "Google Workspace, but affordable for small Indian businesses.",
+      stack: "multi-tenant SaaS · DKIM/SPF/DMARC · email API · Node SDK · webhooks",
+    },
+    work: {
+      kind: "saas",
+      story:
+        "Google Workspace, but affordable for small Indian businesses: mail on their own domain, with chat, meetings, calendar and files in one app.",
+      stack: "multi-tenant SaaS · DKIM / SPF / DMARC · SMTP · Node SDK · webhooks",
+      points: [
+        { k: "workspace", v: "Mail, chat, video meetings, calendars, contacts and Drive in one installable app." },
+        { k: "deliverability", v: "Ongoing domain checks; sending pauses itself if a domain's reputation drops." },
+        { k: "never lost", v: "When a team runs out of space, new mail is held, not bounced." },
+        { k: "admin", v: "People, groups, aliases, storage, billing and security in one console." },
+        { k: "api + ai", v: "An email API for developers, and AI drafts the user always sends." },
+      ],
     },
   },
   {
-    id: "vidhan-sabha-repository",
+    id: "legislative-archive",
     num: "03",
-    title: "Vidhan Sabha Digital Knowledge Repository",
-    subtitle: "AI-powered archive for the Haryana Legislative Assembly",
-    role: "Designed and built solo",
-    summary:
-      "A searchable archive of the Assembly's proceedings, bills, questions and committee reports. Ask in Hindi or English, and every AI answer links back to the exact moment in the original video.",
-    points: [
-      { k: "Searchable video", v: "Every session transcribed line by line in Hindi and English, with speaker names, topics and a summary." },
-      { k: "Right moment", v: "Results show who said what and when, and can play only the relevant moments." },
-      { k: "Cited answers", v: "A chat assistant searches the archive and cites the source video and timestamp." },
-      { k: "Speaker ID", v: "Voice-matching models identify who is speaking, improving with each session." },
-      { k: "Staff workspace", v: "Secure sign-in with role-based access for uploading, reviewing and indexing." },
-    ],
-    tags: ["Grounded retrieval", "Multilingual search", "Speech pipelines", "Speaker recognition", "Role-based access"],
+    title: "AI Archive for a Legislative Assembly",
+    illustration: "archive",
+    meta: "built solo",
     home: {
-      role: "Built solo",
       summary:
-        "A searchable archive of the Assembly's proceedings. Ask in Hindi or English, and every AI answer links to the exact moment in the original video.",
-      tags: ["Grounded retrieval", "Speech pipelines", "Speaker recognition"],
-      mobileRole: "Built solo",
+        "Every Assembly session, searchable in Hindi or English. Ask a question and the answer cites the exact moment in the video, with each speaker identified by voice.",
       mobileSummary:
-        "Search the Assembly's proceedings in Hindi or English, with answers cited to the exact video moment.",
+        "Assembly sessions, searchable in Hindi or English, with answers cited to the exact video moment.",
+      stack: "speech-to-text · speaker recognition · retrieval with citations",
+    },
+    work: {
+      kind: "ai · government",
+      story:
+        "Every session of the Haryana Legislative Assembly, searchable in Hindi or English. Ask a question and the answer points to the exact moment in the video.",
+      stack: "speech-to-text · speaker embeddings · retrieval with citations",
+      points: [
+        { k: "transcripts", v: "Line by line in Hindi and English, with the speaker on every line." },
+        { k: "right moment", v: "Results show who said what, and play only the relevant parts." },
+        { k: "cited answers", v: "The assistant cites the source video and timestamp." },
+        { k: "speaker id", v: "Voice matching that gets better with each session." },
+        { k: "staff side", v: "Role-based workspace for uploading, reviewing and indexing." },
+      ],
     },
   },
   {
-    id: "urban-vision",
+    id: "city-monitoring",
     num: "04",
-    title: "Urban Vision",
-    subtitle: "AI city-monitoring platform for a municipal corporation",
-    role: "Designed and built solo",
-    summary:
-      "Turns a city's CCTV network into a live issue tracker. Custom vision models spot civic problems, staff confirm them, and each issue is tracked until it's fixed.",
-    points: [
-      { k: "Custom models", v: "Potholes, garbage, open manholes, stagnant water, fallen poles, fire, stray cattle and hawkers." },
-      { k: "Runs on-site", v: "Edge devices process camera feeds locally on the city's network, on per-camera schedules." },
-      { k: "Human review", v: "Staff accept real detections and raise complaints, or reject false ones." },
-      { k: "Issue lifecycle", v: "Tracked from detection to confirmed clearance, live on a city map." },
-      { k: "Field tools", v: "Mobile reporting app with GPS, plate lookup and camera health monitoring." },
-    ],
-    tags: ["Computer vision", "Edge inference", "Human-in-the-loop review", "Geospatial tracking", "Workflow state machines"],
+    title: "AI City-Monitoring Platform",
+    illustration: "city",
+    meta: "built solo",
+    note: "trained the models myself",
     home: {
-      role: "Built solo",
       summary:
-        "Turns a city's CCTV network into a live issue tracker, with custom vision models running on edge devices and staff confirming each issue until it's fixed.",
-      tags: ["Computer vision", "Edge inference", "Human-in-the-loop"],
-      mobileRole: "Built solo",
-      mobileSummary: "Turns a city's CCTV network into a live issue tracker with custom vision models.",
+        "A city's CCTV cameras, turned into a live issue tracker. My models spot potholes, garbage and open manholes; staff confirm them; each issue is tracked until it's fixed.",
+      mobileSummary: "A city's CCTV cameras, turned into a live issue tracker.",
+      stack: "computer vision · edge inference · human review · live maps",
+    },
+    work: {
+      kind: "computer vision · edge",
+      story:
+        "A city's CCTV cameras, turned into a live issue tracker. My models spot problems on the street, staff confirm them, and each issue is tracked until it's fixed.",
+      stack: "detection + segmentation models · edge devices · live maps",
+      points: [
+        { k: "models", v: "Potholes, garbage, open manholes, stagnant water, fallen poles, fire, cattle and hawkers." },
+        { k: "on-site", v: "Edge devices run the models on the city's own network." },
+        { k: "human review", v: "Staff accept real detections and reject false ones." },
+        { k: "lifecycle", v: "From detection to confirmed fix, live on a city map." },
+        { k: "field tools", v: "A mobile reporting app with GPS, plate lookup and camera health." },
+      ],
     },
   },
 ];

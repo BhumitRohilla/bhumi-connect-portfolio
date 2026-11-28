@@ -2,134 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Bhumit Rohilla design tokens (from the Claude Design canvas). Hex values in comments. */
+/* Bhumit Rohilla: "Version 2 — personal" design. Light mode only. */
 
-/* Inter variable (latin subset, OFL). Body text. */
+/* Self-hosted fonts, latin subset (all OFL, from Fontsource). */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
   src: url("/fonts/inter-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
-/* Instrument Sans 500 + 600 (latin subset, OFL). Headings, name, project numbers. */
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
   font-display: swap;
-  src: url("/fonts/instrument-sans-latin-500.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caveat";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/instrument-sans-latin-600.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/caveat-latin-600.woff2") format("woff2");
 }
 
 @layer base {
   :root {
-    --background: 42.9 100% 98.6%; /* #FFFDF8 */
-    --foreground: 197.8 45.8% 11.6%; /* #10232B text */
-    --text-2: 197 22.9% 30.8%; /* #41545C secondary */
-    --text-3: 195.5 22.9% 22.4%; /* #2C3F46 tag / summary text */
-    --muted-foreground: 197.5 11.8% 40%; /* #5A6B72 */
-
-    --card: 0 0% 100%; /* #FFFFFF white cards */
-    --card-foreground: 197.8 45.8% 11.6%;
-    --panel: 41.1 100% 93.1%; /* #FFF4DC cream panels */
-    --raised: 0 0% 100%; /* cards sitting on a cream panel */
-    --tag: 43.6 37.9% 94.3%; /* #F4F1E9 */
-
-    --border: 44 25.4% 88.4%; /* #E9E5DA */
-    --divider: 44 30.4% 92.2%; /* #F1EEE6 list rules */
-
-    --primary: 192.6 86.1% 28.2%; /* #0A6C86 link hover, focus */
-    --primary-foreground: 0 0% 100%;
-    --button: 197.8 45.8% 11.6%; /* #10232B */
-    --button-foreground: 0 0% 100%;
-
-    --amber: 39.9 100% 48%; /* #F5A300 nav underline, dots, Email me */
-    --amber-foreground: 197.8 45.8% 11.6%; /* text on amber */
-    --amber-text: 39.1 100% 27.1%; /* #8A5A00 */
-
-    /* dark "Let's build something" card */
-    --invert: 197.8 45.8% 11.6%; /* #10232B */
-    --invert-foreground: 0 0% 100%;
-    --invert-muted: 197.1 13.7% 81.6%; /* #C9D3D7 */
-    --invert-border: 197 22.9% 30.8%; /* #41545C */
-
-    /* shadcn tokens kept for components/ui */
-    --popover: 0 0% 100%;
-    --popover-foreground: 197.8 45.8% 11.6%;
-    --secondary: 43.6 37.9% 94.3%;
-    --secondary-foreground: 197.8 45.8% 11.6%;
-    --muted: 43.6 37.9% 94.3%;
-    --accent: 41.1 100% 93.1%;
-    --accent-foreground: 197.8 45.8% 11.6%;
-    --destructive: 0 72% 42%;
-    --destructive-foreground: 0 0% 100%;
-    --input: 44 25.4% 88.4%;
-    --ring: 192.6 86.1% 28.2%;
-
-    --radius: 10px;
-  }
-
-  .dark {
-    --background: 220 15.8% 3.7%; /* #08090B */
-    --foreground: 212.7 25.6% 91.6%; /* #E4E9EF */
-    --text-2: 213.3 16.7% 76.5%; /* #B8C1CB */
-    --text-3: 213.3 21.4% 83.5%; /* #CDD4DD */
-    --muted-foreground: 215 13.5% 65.1%; /* #9AA4B2 */
-
-    --card: 216 12.8% 7.6%; /* #111316 surface */
-    --card-foreground: 212.7 25.6% 91.6%;
-    --panel: 216 12.8% 7.6%; /* #111316 */
-    --raised: 216 12.5% 12.5%; /* #1C1F24 */
-    --tag: 216 12.5% 12.5%; /* #1C1F24 */
-
-    --border: 216 12.8% 15.3%; /* #22262C */
-    --divider: 216 12.8% 13%;
-
-    --primary: 181.9 95.9% 38.6%; /* #04BBC1 */
-    --primary-foreground: 220 15.8% 3.7%;
-    --button: 181.9 95.9% 38.6%; /* #04BBC1 */
-    --button-foreground: 220 15.8% 3.7%; /* #08090B */
-
-    --amber: 36.1 89.4% 55.5%; /* #F3A228 */
-    --amber-foreground: 220 15.8% 3.7%;
-    --amber-text: 36.1 89.4% 55.5%; /* #F3A228 */
-
-    --invert: 216 12.8% 7.6%; /* #111316 */
-    --invert-foreground: 212.7 25.6% 91.6%;
-    --invert-muted: 215 13.5% 65.1%;
-    --invert-border: 216 12.8% 22%;
-
-    --popover: 216 12.8% 7.6%;
-    --popover-foreground: 212.7 25.6% 91.6%;
-    --secondary: 216 12.5% 12.5%;
-    --secondary-foreground: 212.7 25.6% 91.6%;
-    --muted: 216 12.5% 12.5%;
-    --accent: 216 12.5% 12.5%;
-    --accent-foreground: 212.7 25.6% 91.6%;
-    --destructive: 0 72% 62%;
-    --destructive-foreground: 220 15.8% 3.7%;
-    --input: 216 12.8% 22%;
-    --ring: 181.9 95.9% 38.6%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    --paper: #f3f1ec;
+    --ink: #141414;
+    --body: #2b2b28;
+    --muted: #5b5b57;
+    --rule: #cfcbc1;
+    --highlight: #ffc94a;
+    --amber-text: #8a5a00;
+    --dark-muted: #a3a39c;
+    --dark-rule: #3a3a36;
+    color-scheme: light;
   }
 
   html {
@@ -139,29 +56,54 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-medium;
-    letter-spacing: -0.02em;
+    @apply font-display;
+    letter-spacing: -0.035em;
   }
 
   a {
-    text-decoration: none;
+    color: inherit;
+  }
+  a:hover {
+    color: var(--amber-text);
+  }
+  .on-dark a:hover {
+    color: var(--highlight);
   }
 
   :focus-visible {
-    outline: 2px solid hsl(var(--ring));
+    outline: 2px solid currentColor;
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 2px;
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  /* The marker highlight behind key words. */
+  .mark {
+    background: linear-gradient(100deg, transparent 2%, var(--highlight) 4%, var(--highlight) 96%, transparent 98%);
+    background-size: 100% 42%;
+    background-position: 0 82%;
+    background-repeat: no-repeat;
+    padding: 0 4px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* The small handwritten notes. */
+  .note {
+    @apply font-hand text-amber-text;
+    transform: rotate(-2deg);
+    transform-origin: left;
   }
 }
 
@@ -172,8 +114,6 @@
   .reveal-1 { animation-delay: 0.05s; }
   .reveal-2 { animation-delay: 0.1s; }
   .reveal-3 { animation-delay: 0.15s; }
-  .reveal-4 { animation-delay: 0.2s; }
-  .reveal-5 { animation-delay: 0.25s; }
 }
 
 @keyframes fade-in-up {

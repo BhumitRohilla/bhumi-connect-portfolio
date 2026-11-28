@@ -1,58 +1,48 @@
 import { Layout } from "@/components/layout/Layout";
-import { btn, Container, Eyebrow } from "@/components/ui-kit";
-import { links, LOCATION } from "@/data/site";
+import { SmallFooter } from "@/components/layout/Footer";
+import { Container } from "@/components/ui-kit";
+import { links } from "@/data/site";
 import { trackResumeDownload, trackSocialClick } from "@/lib/posthog";
 
 const channels = [
-  { name: "Email", value: links.email, href: `mailto:${links.email}`, external: false },
-  { name: "LinkedIn", value: "linkedin.com/in/bhumitrohilla", href: links.linkedin, external: true },
-  { name: "GitHub", value: "github.com/bhumitrohilla", href: links.github, external: true },
+  { label: "linkedin", value: "in/bhumitrohilla →", href: links.linkedin, external: true },
+  { label: "github", value: "bhumitrohilla →", href: links.github, external: true },
+  { label: "cv", value: "cv.pdf ↓", href: links.cv, external: true },
 ];
 
 const Contact = () => (
-  <Layout footer="home">
-    <Container className="flex flex-wrap items-stretch gap-10 pb-16 pt-12 sm:gap-12 sm:pb-24 sm:pt-[88px]">
-      <div className="reveal flex min-w-0 flex-[999_1_520px] flex-col gap-6">
-        <Eyebrow tone="amber">Contact</Eyebrow>
-        <h1 className="text-[40px] leading-[1.06] sm:text-[52px] lg:text-[60px] lg:leading-[1.04]">Get in touch</h1>
-        <p className="max-w-[520px] text-[17px] leading-[1.6] text-text-2 sm:text-[19px]">
-          Building something? I'd like to hear about it.
-        </p>
-        <div className="mt-2 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
-          <a href={`mailto:${links.email}`} onClick={() => trackSocialClick("email", "contact_page")} className={btn.primary}>
-            Email me
-          </a>
-          <a
-            href={links.cv}
-            target="_blank"
-            rel="noopener"
-            onClick={() => trackResumeDownload("contact_page")}
-            className={btn.secondary}
-          >
-            Download CV
-          </a>
-        </div>
-      </div>
-
-      <ul className="reveal reveal-2 flex min-w-0 flex-[1_1_380px] flex-col gap-2.5 rounded-[22px] bg-panel p-4">
+  <Layout tone="dark" footer={<SmallFooter dark />}>
+    {/* Spacing and the headline scale with screen height so the page fits one screen. */}
+    <Container className="flex flex-col gap-[clamp(16px,2.6vh,24px)] pb-[clamp(24px,5vh,56px)] pt-[clamp(32px,7vh,96px)] md:gap-[clamp(16px,3.5vh,40px)]">
+      <p className="reveal origin-left -rotate-2 font-hand text-[28px] text-highlight md:text-[38px]">
+        building something? i'd like to hear about it.
+      </p>
+      <h1 className="reveal reveal-1 text-[72px] font-extrabold leading-[0.92] sm:text-[min(100px,13vh)] lg:text-[min(132px,14vh)]">Say hello.</h1>
+      <a
+        href={`mailto:${links.email}`}
+        onClick={() => trackSocialClick("email", "contact_page")}
+        className="reveal reveal-2 self-start font-display text-[clamp(20px,6.4vw,30px)] font-semibold leading-[1.1] tracking-[-0.03em] underline decoration-highlight decoration-[3px] underline-offset-[10px] [overflow-wrap:anywhere] sm:text-[42px] md:decoration-4 lg:text-[56px]"
+      >
+        {links.email}
+      </a>
+      <ul className="mt-[clamp(8px,2.5vh,24px)] grid grid-cols-2 gap-x-4 border-t md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] md:gap-x-0 border-dark-rule font-mono text-[14px]">
         {channels.map((c) => (
-          <li key={c.name}>
+          <li key={c.label}>
             <a
               href={c.href}
-              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              onClick={() => trackSocialClick(c.name.toLowerCase(), "contact_page")}
-              className="group flex flex-col gap-1 rounded-[14px] bg-raised px-[22px] py-5"
+              target="_blank"
+              rel={c.label === "cv" ? "noopener" : "noopener noreferrer"}
+              onClick={() => (c.label === "cv" ? trackResumeDownload("contact_page") : trackSocialClick(c.label, "contact_page"))}
+              className="flex flex-col gap-1.5 py-[clamp(12px,2.2vh,24px)] no-underline md:gap-2 md:pr-6"
             >
-              <span className="text-[13px] text-muted-foreground">{c.name}</span>
-              <span className="break-words text-[17px] font-medium text-foreground group-hover:text-primary">
-                {c.value}
-              </span>
+              <span className="text-[12px] text-dark-muted">{c.label}</span>
+              <span>{c.value}</span>
             </a>
           </li>
         ))}
-        <li className="flex flex-col gap-1 rounded-[14px] px-[22px] py-5">
-          <span className="text-[13px] text-amber-text">Location</span>
-          <span className="text-[17px] font-medium text-foreground">{LOCATION}</span>
+        <li className="flex flex-col gap-1.5 py-[clamp(12px,2.2vh,24px)] md:gap-2">
+          <span className="text-[12px] text-dark-muted">based in</span>
+          <span>Panchkula, Haryana, India</span>
         </li>
       </ul>
     </Container>
